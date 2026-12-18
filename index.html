@@ -2,1012 +2,703 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F1115" />
-  <title>Bộ Công Cụ Quản Trị Vốn & Nhật Ký Tài Chính (0đ) — Trần Nguyên</title>
-  <meta name="description" content="Nhận miễn phí Bộ Công Cụ Quản Trị Vốn & Nhật Ký Tài Chính (0đ) và tham khảo danh mục tài liệu chọn lọc từ Đầu Tư Thực Chiến Trần Nguyên & Hà Phương." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trần Nguyên &amp; Hà Phương — Kệ Tài Liệu Số &amp; Cộng Đồng</title>
+  <meta name="description" content="Kệ tài liệu số chọn lọc và Bộ công cụ quản trị vốn cộng đồng 0đ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0D0F14;
-      --surface: #151922;
-      --surface-2: #1C222E;
+      --bg: #0f1217;
+      --surface: #171c24;
+      --surface-2: #1e2530;
       --border: rgba(255, 255, 255, 0.09);
-      --text: #F3F4F6;
-      --muted: #9CA3AF;
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.35);
-      --gold: #E6C27A;
-      --gold-soft: rgba(230, 194, 122, 0.14);
-      --gold-border: rgba(230, 194, 122, 0.35);
-      --green: #10B981;
-      --green-soft: rgba(16, 185, 129, 0.14);
-      --radius: 16px;
-      --radius-sm: 12px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --text: #f3f5f8;
+      --muted: #9aa6b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-text: #111317;
+      --badge-bg: rgba(245, 158, 11, 0.16);
+      --badge-text: #fbbf24;
+      --font-head: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    body.theme-tamsu {
+      --bg: #17120f;
+      --surface: #221b17;
+      --surface-2: #2b221d;
+      --border: rgba(230, 194, 122, 0.16);
+      --text: #f5efe6;
+      --muted: #c2b5a7;
+      --accent: #e6c27a;
+      --accent-soft: rgba(230, 194, 122, 0.14);
+      --accent-text: #1c1511;
+      --badge-bg: rgba(230, 194, 122, 0.18);
+      --badge-text: #f0d49c;
+      --font-head: "Lora", Georgia, serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(circle at top center, #1B202C 0%, var(--bg) 42%);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      min-height: 100vh;
-      padding: 16px 14px 44px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      width: 100%;
-      max-width: 480px;
+    .wrap {
+      max-width: 720px;
       margin: 0 auto;
+      padding: 24px 16px 48px;
     }
 
-    /* Header / Brand */
-    .brand-bar {
+    /* Header */
+    .hero {
       text-align: center;
-      padding: 12px 6px 18px;
+      padding: 12px 6px 20px;
     }
 
-    .avatar-ring {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
-      padding: 2.5px;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #11141B;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 22px;
-      letter-spacing: 0.5px;
-      color: var(--amber);
-    }
-
-    .brand-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .kicker {
+      display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--amber);
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .brand-slogan {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Hero Gift Card (TN-AORIENG) */
-    .hero-card {
-      background: linear-gradient(180deg, #191F2C 0%, var(--surface) 100%);
-      border: 1px solid var(--amber-border);
-      border-radius: var(--radius);
-      padding: 20px 18px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #F59E0B, #FBBF24, #D97706);
-    }
-
-    .free-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #34D399;
-      background: var(--green-soft);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 4px 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    .hero-title {
-      font-size: 22px;
-      line-height: 1.28;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-bottom: 10px;
-      letter-spacing: -0.2px;
-    }
-
-    .hero-lead {
-      font-size: 14px;
-      color: #D1D5DB;
-      margin-bottom: 16px;
-    }
-
-    .gift-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .gift-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-    }
-
-    .gift-icon {
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--amber-soft);
-      color: var(--amber);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .gift-text {
-      font-size: 13.5px;
-      color: #E5E7EB;
-    }
-
-    .gift-text strong {
-      color: #FFFFFF;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .no-condition-note {
-      font-size: 12.5px;
-      color: #A7F3D0;
-      background: rgba(16, 185, 129, 0.08);
-      border-left: 3px solid var(--green);
-      padding: 9px 11px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 16px;
-    }
-
-    /* CTA Buttons */
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 15px 16px;
-      border-radius: 12px;
-      transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .btn:active {
-      transform: scale(0.985);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-      color: #0D0F14;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: #F9FAFB;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(22px, 5vw, 30px);
       font-weight: 700;
-      font-size: 14px;
-      padding: 13px 16px;
+      line-height: 1.28;
+      margin-bottom: 8px;
     }
 
-    .btn-secondary:hover {
-      background: #242B3A;
-    }
-
-    .steps-box {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-      font-size: 12.5px;
+    .hero p {
+      font-size: 14.5px;
       color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
     }
 
-    .steps-box p + p {
-      margin-top: 5px;
+    /* Ao rieng box (auto-hidden when ?kenh=tamsu or viewing tamsu tab) */
+    .community-card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
     }
 
-    .steps-box strong {
-      color: #E5E7EB;
+    .community-card.is-hidden {
+      display: none !important;
     }
 
-    /* Browser tip banner */
-    .browser-tip {
-      margin-top: 14px;
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.24);
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      font-size: 12.5px;
-      color: #FDE68A;
-      line-height: 1.5;
-    }
-
-    .browser-tip strong {
-      color: #FFFFFF;
-    }
-
-    /* Section Separator */
-    .divider {
+    .community-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin: 26px 0 18px;
-      color: var(--muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .community-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .free-pill {
       font-size: 11.5px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    /* Catalog Section */
-    .section-head {
+    .community-desc {
+      font-size: 13.5px;
+      color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-bottom: 5px;
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .section-sub {
-      font-size: 13px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+      text-align: center;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { opacity: 0.92; }
+
+    .btn-tg {
+      background: #229ed9;
+      color: #ffffff;
+    }
+
+    .btn-zalo {
+      background: #0068ff;
+      color: #ffffff;
+    }
+
+    .btn-gift {
+      width: 100%;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-size: 13.5px;
+      padding: 10px 14px;
+    }
+
+    .community-note {
+      font-size: 12px;
       color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
     }
 
-    /* Channel Tabs */
+    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px;
+      padding: 6px;
       border-radius: 14px;
-      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
     .tab-btn {
+      appearance: none;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 10px;
       border-radius: 10px;
       cursor: pointer;
-      transition: all 0.18s ease;
-      line-height: 1.3;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .tab-btn span {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      opacity: 0.8;
-      margin-top: 2px;
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
     }
 
-    .tab-btn.active[data-tab="taichinh"] {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
-    }
-
-    .tab-btn.active[data-tab="tamsu"] {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Tier Header */
-    .tier-label {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--amber);
-      margin: 18px 0 10px;
+    /* Section Header */
+    .shelf-intro {
       display: flex;
-      align-items: center;
-      gap: 7px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 2px;
     }
 
-    .tab-panel[data-panel="tamsu"] .tier-label {
-      color: var(--gold);
+    .shelf-intro h2 {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 700;
     }
 
-    .tier-label:first-child {
-      margin-top: 4px;
+    .shelf-count {
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
     /* Product Cards */
-    .book-list {
+    .list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .book-card {
-      display: block;
-      text-decoration: none;
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .book-card:hover {
-      background: var(--surface-2);
-      border-color: rgba(245, 158, 11, 0.45);
+    .card.highlight {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
     }
 
-    .book-card:active {
-      transform: scale(0.99);
-    }
-
-    .book-card.featured {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.11) 0%, var(--surface) 100%);
-      border-color: var(--amber-border);
-    }
-
-    .tab-panel[data-panel="tamsu"] .book-card.featured {
-      background: linear-gradient(180deg, rgba(230, 194, 122, 0.12) 0%, var(--surface) 100%);
-      border-color: var(--gold-border);
-    }
-
-    .book-top {
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 6px;
     }
 
-    .book-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: #FFFFFF;
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
       line-height: 1.35;
+      color: var(--text);
     }
 
-    .book-price {
+    .price-box {
+      text-align: right;
       flex-shrink: 0;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--amber);
-      background: var(--amber-soft);
-      padding: 3px 9px;
-      border-radius: 8px;
+    }
+
+    .price {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--accent);
       white-space: nowrap;
     }
 
-    .tab-panel[data-panel="tamsu"] .book-price {
-      color: var(--gold);
-      background: var(--gold-soft);
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
     }
 
-    .book-meta {
-      font-size: 12px;
-      color: #9CA3AF;
-      margin-bottom: 6px;
-    }
-
-    .book-desc {
-      font-size: 13px;
-      color: #D1D5DB;
-      line-height: 1.48;
-      margin-bottom: 9px;
-    }
-
-    .book-saving {
-      display: inline-block;
+    .tag {
       font-size: 11.5px;
-      font-weight: 700;
-      color: #34D399;
-      background: var(--green-soft);
+      font-weight: 600;
       padding: 3px 8px;
       border-radius: 6px;
-      margin-bottom: 9px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
     }
 
-    .book-cta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .tag-muted {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .save-note {
       font-size: 12.5px;
-      font-weight: 700;
-      color: var(--amber);
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #34d399;
+      font-weight: 500;
     }
 
-    .tab-panel[data-panel="tamsu"] .book-cta {
-      color: var(--gold);
-    }
-
-    .badge-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #E5E7EB;
-    }
-
-    /* Collapsible details for premium/extra */
-    details.more-books {
-      margin-top: 12px;
-    }
-
-    details.more-books summary {
-      list-style: none;
-      cursor: pointer;
-      background: var(--surface);
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #E5E7EB;
-      display: flex;
+    .card-cta {
+      margin-top: 4px;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
-    details.more-books summary::-webkit-details-marker {
-      display: none;
-    }
+    .card-cta:hover { opacity: 0.92; }
+    .card-cta:active { transform: scale(0.99); }
 
-    details.more-books[open] summary {
-      margin-bottom: 10px;
-      border-style: solid;
-      border-color: var(--amber-border);
-    }
-
-    /* Footer / Disclaimer (Muc 08 Compliance) */
-    .footer-box {
+    /* Footer Disclaimer (Muc 08) */
+    .footer {
       margin-top: 28px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 15px 14px;
-      font-size: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
       color: var(--muted);
       line-height: 1.6;
     }
 
-    .footer-box h3 {
-      font-size: 12.5px;
-      color: #E5E7EB;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+    .footer strong {
+      color: var(--text);
     }
 
-    .footer-box p + p {
-      margin-top: 7px;
+    .footer ul {
+      margin-top: 6px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .copyright {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 11.5px;
-      color: #6B7280;
-    }
-
-    .hidden {
-      display: none !important;
+    @media (max-width: 480px) {
+      .btn-grid { grid-template-columns: 1fr; }
+      .tabs { gap: 6px; }
+      .tab-btn { font-size: 13px; padding: 10px 6px; }
+      .card-top { flex-direction: column; gap: 4px; }
+      .price-box { text-align: left; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- 1. BRAND HEADER -->
-    <header class="brand-bar">
-      <div class="avatar-ring">
-        <div class="avatar-inner">TN</div>
-      </div>
-      <div class="brand-kicker">Đầu Tư Thực Chiến • Trần Nguyên</div>
-      <p class="brand-slogan">Tỉnh táo với tiền bạc — Kỷ luật với rủi ro</p>
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker" id="hero-kicker">Đầu Tư Thực Chiến • Trần Nguyên</div>
+      <h1 id="hero-title">Phòng Thủ Tài Chính &amp; Kệ Tài Liệu Số</h1>
+      <p id="hero-sub">Tải bộ công cụ quản trị vốn 0đ miễn phí và tham khảo kệ tài liệu số chọn lọc (đúng giá niêm yết trang gốc).</p>
     </header>
 
-    <!-- 2. HERO: QUÀ CỘNG ĐỒNG 0Đ (TN-AORIENG) -->
-    <section class="hero-card" aria-labelledby="gift-heading">
-      <div class="free-pill">● Quà cộng đồng 0đ • Mã TN-AORIENG</div>
-      <h1 id="gift-heading" class="hero-title">Bộ Công Cụ Quản Trị Vốn &amp; Nhật Ký Tài Chính</h1>
-      <p class="hero-lead">
-        Phần lớn người đi làm mất tiền không phải vì thiếu cơ hội, mà vì xuống tiền theo cảm xúc khi chưa có bộ khung đo rủi ro. Mình đóng gói sẵn 3 mẫu thực chiến để bạn tải về dùng ngay:
+    <!-- Khối Ao riêng Tài chính: tự động ẩn khi mở ?kenh=tamsu hoặc đang xem tab Hà Phương -->
+    <section class="community-card" id="ao-rieng-box" aria-label="Cộng đồng Phòng Thủ Tài Chính Trần Nguyên">
+      <div class="community-head">
+        <div class="community-title">📌 Phòng Thủ Tài Chính &amp; Đọc Sâu — Trần Nguyên</div>
+        <span class="free-pill">Quà cộng đồng 0đ</span>
+      </div>
+      <p class="community-desc">
+        Nhận miễn phí <strong>Bộ Công Cụ Quản Trị Vốn &amp; Nhật Ký Tài Chính (3 tab)</strong> và đọc các bài phân tích thực chiến mỗi tối 20:00 trong nhóm.
       </p>
+      <div class="btn-grid">
+        <a class="btn btn-tg" href="https://t.me/+WLYK8dC80TsxZGE1" target="_blank" rel="noopener noreferrer">
+          ✈️ Vào nhóm Telegram
+        </a>
+        <a class="btn btn-zalo" href="https://zalo.me/g/4xv1t8nk5xml4rvm7bjx" target="_blank" rel="noopener noreferrer">
+          💬 Vào nhóm Zalo
+        </a>
+      </div>
+      <a class="btn btn-gift" href="https://drive.google.com/file/d/1RnD5Yb7GS1_BacX969KwddDkK9PWxQUv/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+        📥 Tải trực tiếp Bộ Công Cụ Quản Trị Vốn 0đ (Google Drive)
+      </a>
+      <p class="community-note">Quà tặng cộng đồng hoàn toàn miễn phí và độc lập — không yêu cầu điều kiện mua tài liệu.</p>
+    </section>
 
-      <ul class="gift-list">
-        <li class="gift-item">
-          <div class="gift-icon">1</div>
-          <div class="gift-text">
-            <strong>Bảng Theo Dõi Dòng Tiền &amp; Phân Tầng Tài Sản</strong>
-            Nhìn rõ tiền đang chảy đi đâu và tỷ lệ phòng thủ an toàn thực tế của bản thân.
-          </div>
-        </li>
-        <li class="gift-item">
-          <div class="gift-icon">2</div>
-          <div class="gift-text">
-            <strong>Checklist Kỷ Luật Rủi Ro 1R–2R</strong>
-            7 câu tự kiểm bắt buộc trước khi ra quyết định tiền bạc để không mất sạch thành quả tích lũy.
-          </div>
-        </li>
-        <li class="gift-item">
-          <div class="gift-icon">3</div>
-          <div class="gift-text">
-            <strong>Mẫu Nhật Ký Tài Chính Cá Nhân</strong>
-            Ghi lại quyết định và tự soi lỗ hổng tâm lý mỗi cuối tuần trong 10 phút.
-          </div>
-        </li>
+    <!-- Khối Ao riêng Hà Phương (tự động hiện khi điền link HA_PHUONG_ZALO_URL trong script) -->
+    <section class="community-card is-hidden" id="ao-rieng-tamsu-box" aria-label="Cộng đồng Tách Trà Đêm Khuya Hà Phương">
+      <div class="community-head">
+        <div class="community-title">🍵 Tách Trà Đêm Khuya — Hà Phương</div>
+        <span class="free-pill">Cộng đồng miễn phí</span>
+      </div>
+      <p class="community-desc">Không gian trò chuyện chậm, chia sẻ góc nhìn tỉnh táo về tâm lý, cảm xúc và các mối quan hệ.</p>
+      <a class="btn btn-zalo" id="hp-zalo-link" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;">
+        💬 Vào nhóm Zalo Hà Phương
+      </a>
+    </section>
+
+    <!-- Bộ chuyển 2 Kệ sách -->
+    <nav class="tabs" role="tablist" aria-label="Chọn kệ tài liệu theo kênh">
+      <button type="button" class="tab-btn active" id="tab-taichinh" role="tab" aria-selected="true" onclick="switchChannel('taichinh', true)">
+        💼 Tài chính — Trần Nguyên
+      </button>
+      <button type="button" class="tab-btn" id="tab-tamsu" role="tab" aria-selected="false" onclick="switchChannel('tamsu', true)">
+        🍵 Tâm lý — Hà Phương
+      </button>
+    </nav>
+
+    <div class="shelf-intro">
+      <h2 id="shelf-heading">Kệ Tài Chính &amp; Chiến Lược (Trần Nguyên)</h2>
+      <span class="shelf-count" id="shelf-count">10 tài liệu số</span>
+    </div>
+
+    <section class="list" id="product-list" aria-live="polite"></section>
+
+    <footer class="footer">
+      <strong>Lưu ý minh bạch &amp; miễn trừ trách nhiệm:</strong>
+      <ul>
+        <li>Toàn bộ danh mục trên là <strong>tài liệu số (PDF / Audio)</strong> đọc và nghe trực tuyến, không phải sách giấy; giá hiển thị theo đúng niêm yết của trang gốc.</li>
+        <li>Bộ công cụ cộng đồng 0đ (TN-AORIENG) được chia sẻ hoàn toàn độc lập, không gắn điều kiện mua tài liệu.</li>
+        <li>Nội dung trên kênh và tài liệu mang tính chia sẻ góc nhìn, tự học và tham khảo — không phải lời khuyên đầu tư tài chính, tư vấn pháp lý hay điều trị tâm lý y khoa; không cam kết kết quả hay lợi nhuận.</li>
       </ul>
-
-      <div class="no-condition-note">
-        <strong>Cam kết độc lập 100%:</strong> Đây là quà cộng đồng miễn phí hoàn toàn dành cho mọi khán giả theo dõi kênh — nhận trực tiếp trong bài ghim nhóm, <strong>không yêu cầu mua sách hay bất kỳ sản phẩm nào</strong>.
-      </div>
-
-      <div class="cta-stack">
-        <a id="btn-telegram" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
-          👉 VÀO NHÓM TELEGRAM &amp; TẢI FILE (0đ)
-        </a>
-        <a id="btn-zalo" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
-          💬 HOẶC VÀO NHÓM ZALO CỘNG ĐỒNG (0đ)
-        </a>
-      </div>
-
-      <div class="steps-box">
-        <p><strong>Bước 1:</strong> Bấm nút ở trên để vào nhóm <em>Phòng Thủ Tài Chính &amp; Đọc Sâu — Trần Nguyên</em>.</p>
-        <p><strong>Bước 2:</strong> Mở ngay <strong>Bài Ghim trên cùng</strong> để tải trọn bộ 3 file + đọc chuỗi phân tích miễn phí 7 ngày.</p>
-      </div>
-    </section>
-
-    <!-- Mẹo giữ trình duyệt chuẩn Cookie 7 ngày -->
-    <aside class="browser-tip">
-      💡 <strong>Mẹo nhỏ:</strong> Nếu bạn mở trang này từ Zalo, TikTok hoặc Facebook, hãy bấm dấu <strong>⋯</strong> ở góc màn hình chọn <strong>"Mở bằng trình duyệt (Chrome / Safari)"</strong> để tải file nhanh hơn và đọc mục lục sách trọn vẹn trên cùng một trình duyệt.
-    </aside>
-
-    <!-- 3. KHU VỰC TÁCH BIỆT: TỦ SÁCH THAM KHẢO CHÍNH HÃNG -->
-    <div class="divider">Khu vực tham khảo độc lập</div>
-
-    <section aria-labelledby="catalog-heading">
-      <div class="section-head">
-        <h2 id="catalog-heading" class="section-title">Tự Soi 30 Giây — Chọn Đúng Tài Liệu Cần Đọc</h2>
-        <p class="section-sub">
-          Kho tài liệu số của tác giả Tĩnh Đao mình trực tiếp đọc và hệ thống lại (link giới thiệu chính hãng, bán đúng giá niêm yết từ trang gốc).
-        </p>
-      </div>
-
-      <!-- Chuyển tab 2 kênh -->
-      <div class="tabs" role="tablist" aria-label="Chọn nhóm chủ đề">
-        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="taichinh">
-          Tài Chính &amp; Thương Trường
-          <span>Trần Nguyên (10 tài liệu)</span>
-        </button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tamsu">
-          Tâm Lý &amp; Nhân Tính
-          <span>Hà Phương (7 tài liệu)</span>
-        </button>
-      </div>
-
-      <!-- TAB 1: KÊNH TRẦN NGUYÊN (10 SẢN PHẨM) -->
-      <div class="tab-panel active" data-panel="taichinh" role="tabpanel">
-        <div class="tier-label">★ Đọc theo hệ thống (Tối ưu nhất)</div>
-        <div class="book-list">
-          <a class="book-card featured" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-tu-sach&ref=tran-nguyen&p=combo-tu-sach" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Tủ Sách Tĩnh Đao — Trọn bộ 12 cuốn nền tảng</div>
-              <div class="book-price">1.499.000đ</div>
-            </div>
-            <div class="book-meta">11 cuốn PDF + Audio · Riêng Mưu Lược Tuổi Trẻ bản PDF 575 trang</div>
-            <div class="book-saving">Giá niêm yết trọn bộ — tiết kiệm thật 689.000đ so với mua lẻ 2.188.000đ</div>
-            <p class="book-desc">Xây hệ tư duy toàn diện từ tài chính, khởi nghiệp, mưu lược đến tâm lý nhân tính làm nền vững trong một lần.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-CB12-TC</span>
-              <span>Xem mục lục tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card featured" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-ky-nguyen-dao-thai&ref=tran-nguyen&p=ky-nguyen-dao-thai" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Kỷ Nguyên Đào Thải</div>
-              <div class="book-price">800.000đ</div>
-            </div>
-            <div class="book-meta">Tài liệu số Premium · Sở hữu trọn đời</div>
-            <p class="book-desc">Bản đồ sinh tồn 20 năm trước làn sóng AI và biến động kinh tế dành cho người đi làm và chủ doanh nghiệp.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-KNDT</span>
-              <span>Xem chi tiết tại trang gốc →</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="tier-label">● Tầng 1: Phòng thủ vốn, Công sở &amp; Kinh doanh</div>
-        <div class="book-list">
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-cam-bay-tai-chinh&ref=tran-nguyen&p=cam-bay-tai-chinh" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Cạm Bẫy Tài Chính</div>
-              <div class="book-price">169.000đ</div>
-            </div>
-            <div class="book-meta">PDF 296 trang + Audio</div>
-            <p class="book-desc">Nhận diện sớm cạm bẫy từ ngân hàng, môi giới đến các cú đầu tư nóng — ưu tiên bảo toàn vốn trước khi kiếm tiền.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-CBTC</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-tu-duy-tang-lop-duoi&ref=tran-nguyen&p=tu-duy-tang-lop-duoi" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Tư Duy Tầng Lớp Dưới</div>
-              <div class="book-price">169.000đ</div>
-            </div>
-            <div class="book-meta">PDF 193 trang + Audio</div>
-            <p class="book-desc">Bóc tách vòng xoáy làm nhiều năm vẫn hết tháng hết tiền và cơ chế tư duy cản trở tích lũy tài sản.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-TDTLD</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-binh-phap-thuong-truong&ref=tran-nguyen&p=binh-phap-thuong-truong" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Binh Pháp Thương Trường</div>
-              <div class="book-price">199.000đ</div>
-            </div>
-            <div class="book-meta">PDF 298 trang + Audio</div>
-            <p class="book-desc">Dành cho người làm chủ và chuẩn bị khởi nghiệp: tính toán bài bản thay vì xuống vốn theo cảm tính.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-BPTT</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-luat-ngam&ref=tran-nguyen&p=luat-ngam" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Luật Ngầm Của Kẻ Mạnh</div>
-              <div class="book-price">299.000đ</div>
-            </div>
-            <div class="book-meta">PDF 421 trang + Audio</div>
-            <p class="book-desc">Nhìn ra bàn cờ thật đằng sau những quy tắc bề mặt trong công việc, tài chính và xã hội để không liên tục chịu thiệt.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-LNCKM</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-muu-luoc-tuoi-tre&ref=tran-nguyen&p=muu-luoc-tuoi-tre" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Mưu Lược Tuổi Trẻ</div>
-              <div class="book-price">129.000đ</div>
-            </div>
-            <div class="book-meta">Chỉ bản PDF 575 trang (không kèm Audio)</div>
-            <p class="book-desc">Trang bị tư duy chiến lược chốn công sở và quan hệ xã hội để không chăm chỉ nhiều năm vẫn dậm chân tại chỗ.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-MLTT</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-        </div>
-
-        <!-- Nhóm Premium chuyên sâu gom gọn có thể bấm mở -->
-        <details class="more-books">
-          <summary>
-            <span>◆ Nhóm Tài Liệu Premium Chuyên Sâu (2tr – 20tr)</span>
-            <span>Mở xem ▾</span>
-          </summary>
-          <div class="book-list">
-            <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-su-co-doc-cua-de-vuong&ref=tran-nguyen&p=su-co-doc-cua-de-vuong" target="_blank" rel="noopener noreferrer">
-              <div class="book-top">
-                <div class="book-name">Sự Cô Độc Của Đế Vương</div>
-                <div class="book-price">2.000.000đ</div>
-              </div>
-              <div class="book-meta">Premium · Sở hữu trọn đời</div>
-              <p class="book-desc">Dành cho người đã có tài sản hoặc đội ngũ: thanh lọc quan hệ, giữ vị thế và kiểm soát rủi ro từ người thân cận.</p>
-              <div class="book-cta">
-                <span class="badge-tag">Mã: TD-SCDDV</span>
-                <span>Xem tại trang gốc →</span>
-              </div>
-            </a>
-
-            <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-mat-ma-tan-cuoc&ref=tran-nguyen&p=mat-ma-tan-cuoc" target="_blank" rel="noopener noreferrer">
-              <div class="book-top">
-                <div class="book-name">Mật Mã Tàn Cuộc</div>
-                <div class="book-price">10.000.000đ</div>
-              </div>
-              <div class="book-meta">Premium cao cấp · Sở hữu trọn đời</div>
-              <p class="book-desc">Phân tích tư duy chu kỳ khủng hoảng và thanh khoản dài hạn để phòng thủ vốn khi thị trường đảo chiều.</p>
-              <div class="book-cta">
-                <span class="badge-tag">Mã: TD-MMTC</span>
-                <span>Xem tại trang gốc →</span>
-              </div>
-            </a>
-
-            <a class="book-card featured" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-toan-tap&ref=tran-nguyen&p=combo-toan-tap" target="_blank" rel="noopener noreferrer">
-              <div class="book-top">
-                <div class="book-name">Toàn Tập Tĩnh Đao (Full 17 tài liệu)</div>
-                <div class="book-price">20.000.000đ</div>
-              </div>
-              <div class="book-meta">12 nền tảng + 5 Premium + cuốn phong ấn từ trang gốc</div>
-              <div class="book-saving">Giá niêm yết trọn bộ — tiết kiệm thật 3.988.000đ so với mua lẻ 23.988.000đ</div>
-              <p class="book-desc">Dành cho người đã đọc hợp tư duy muốn sở hữu trọn kho 17 tài liệu cùng cuốn phong ấn Giải Phẫu Quyền Lực Sinh Học.</p>
-              <div class="book-cta">
-                <span class="badge-tag">Mã: TD-TT17</span>
-                <span>Xem tại trang gốc →</span>
-              </div>
-            </a>
-          </div>
-        </details>
-      </div>
-
-      <!-- TAB 2: KÊNH HÀ PHƯƠNG (7 SẢN PHẨM) -->
-      <div class="tab-panel" data-panel="tamsu" role="tabpanel">
-        <div class="tier-label">★ Lộ trình đọc nền tảng (Đề xuất)</div>
-        <div class="book-list">
-          <a class="book-card featured" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-xay-nen&ref=tran-nguyen&p=combo-xay-nen" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Combo Xây Nền Nhận Thức (3 cuốn)</div>
-              <div class="book-price">349.000đ</div>
-            </div>
-            <div class="book-meta">3 tài liệu số (PDF + Audio): Thức Tỉnh Nhận Thức + Bí Mật Nhân Tính + Tư Duy Tầng Lớp Dưới</div>
-            <div class="book-saving">Giá niêm yết theo bộ — tiết kiệm thật 68.000đ so với mua lẻ 417.000đ</div>
-            <p class="book-desc">Hiểu mình, nhìn thấu người và thoát bẫy tư duy theo lộ trình rõ ràng cho người mới bắt đầu.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-CB3</span>
-              <span>Xem chi tiết tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card featured" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-tu-sach&ref=tran-nguyen&p=combo-tu-sach" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Tủ Sách Tĩnh Đao — Trọn bộ 12 cuốn nền tảng</div>
-              <div class="book-price">1.499.000đ</div>
-            </div>
-            <div class="book-meta">11 cuốn PDF + Audio · Mưu Lược Tuổi Trẻ bản PDF 575 trang</div>
-            <div class="book-saving">Giá niêm yết trọn bộ — tiết kiệm thật 689.000đ so với mua lẻ 2.188.000đ</div>
-            <p class="book-desc">Trọn thư viện 12 tài liệu nền tảng từ tâm lý, nhân tính, ái tình đến tài chính và mưu lược để tra cứu lâu dài.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-CB12-TS</span>
-              <span>Xem mục lục tại trang gốc →</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="tier-label">● Tài liệu lẻ theo từng vấn đề</div>
-        <div class="book-list">
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-giai-phau-con-roi&ref=tran-nguyen&p=giai-phau-con-roi" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Giải Phẫu Con Rối</div>
-              <div class="book-price">269.000đ</div>
-            </div>
-            <div class="book-meta">PDF 375 trang + Audio</div>
-            <p class="book-desc">Bóc tách 8 khớp nối thao túng cảm xúc thường gặp trong gia đình và công việc để tỉnh táo tự vệ sớm.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-GPCR</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-thuc-tinh-nhan-thuc&ref=tran-nguyen&p=thuc-tinh-nhan-thuc" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Thức Tỉnh Nhận Thức</div>
-              <div class="book-price">149.000đ</div>
-            </div>
-            <div class="book-meta">PDF 233 trang + Audio</div>
-            <p class="book-desc">Bản đồ thoát khỏi vòng lặp nội hào, suy nghĩ quá mức (overthinking) và trạng thái kiệt sức tinh thần.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-TTNT</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-bi-mat-nhan-tinh&ref=tran-nguyen&p=bi-mat-nhan-tinh" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Bí Mật Nhân Tính</div>
-              <div class="book-price">99.000đ</div>
-            </div>
-            <div class="book-meta">PDF 231 trang + Audio</div>
-            <p class="book-desc">Giải mã động cơ ẩn sau hành vi con người, giúp người hay cả nể nhìn rõ ý đồ thật để bảo vệ lòng tốt đúng chỗ.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-BMNT</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-mat-ma-ai-tinh&ref=tran-nguyen&p=mat-ma-ai-tinh" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Mật Mã Ái Tình</div>
-              <div class="book-price">159.000đ</div>
-            </div>
-            <div class="book-meta">PDF 298 trang + Audio</div>
-            <p class="book-desc">Hiểu những điều đàn ông và phụ nữ không nói ra để nhìn rõ bản chất mối quan hệ, ứng xử tỉnh táo và dứt khoát.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-MMAT</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-
-          <a class="book-card" href="https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-thuc-tinh-cai-menh&ref=tran-nguyen&p=thuc-tinh-cai-menh" target="_blank" rel="noopener noreferrer">
-            <div class="book-top">
-              <div class="book-name">Thức Tỉnh Cải Mệnh</div>
-              <div class="book-price">179.000đ</div>
-            </div>
-            <div class="book-meta">PDF 339 trang + Audio</div>
-            <p class="book-desc">Vứt bỏ sự ngây thơ cũ, định hình lại tư duy và tái tạo hướng đi mới sau giai đoạn chạm đáy hoặc biến cố.</p>
-            <div class="book-cta">
-              <span class="badge-tag">Mã: TD-TTCM</span>
-              <span>Xem tại trang gốc →</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. CHÂN TRANG MINH BẠCH (CHUẨN MỤC 08 TĨNH ĐAO) -->
-    <footer class="footer-box">
-      <h3>Thông tin minh bạch &amp; Miễn trừ</h3>
-      <p>
-        <strong>1. Vai trò độc lập:</strong> Trang này thuộc quyền quản lý của kênh cá nhân <em>Đầu Tư Thực Chiến Trần Nguyên</em> (người đọc và đối tác giới thiệu ấn phẩm chính hãng qua đường dẫn tiếp thị liên kết), <strong>không phải kênh đại diện chính thức của tác giả Tĩnh Đao</strong> và không cam kết thay nhà phát hành.
-      </p>
-      <p>
-        <strong>2. Quy chuẩn nội dung &amp; giá bán:</strong> Mọi tài liệu trong danh mục đều là tài liệu số (không phải sách giấy), bán đúng giá niêm yết từ trang gốc, không giảm giá riêng và không gắn điều kiện mua hàng với quà cộng đồng 0đ.
-      </p>
-      <p>
-        <strong>3. Miễn trừ trách nhiệm:</strong> Các công cụ và tài liệu chia sẻ nhằm mục đích tham khảo tư duy và quản trị rủi ro cá nhân; không phải lời khuyên đầu tư tài chính, không phím kèo, không cam kết lợi nhuận, không thay thế tư vấn pháp lý hay điều trị tâm lý y khoa.
-      </p>
     </footer>
-
-    <div class="copyright">© 2026 Đầu Tư Thực Chiến • Trần Nguyên</div>
   </main>
 
   <script>
-    /* =========================================================================
-       CẤU HÌNH NHANH CHO ANH TRẦN NGUYÊN (CHỈ CẦN SỬA ĐÚNG 2 DÒNG LINK BÊN DƯỚI)
-       - Dán link thật nhóm Telegram / Zalo Ao riêng vào trong dấu ngoặc kép ""
-       - Nếu chỉ dùng 1 nhóm (ví dụ chỉ Telegram), để trống "" ở nhóm còn lại,
-         nút đó sẽ tự động ẩn đi cực gọn.
-       ========================================================================= */
-    const CONFIG = {
-  TELEGRAM_GROUP_URL: "https://t.me/+WLYK8dC80TsxZGE1",
-  ZALO_GROUP_URL: "https://zalo.me/g/4xv1t8nk5xml4rvm7bjx"
-};
+    // Sau này khi mở nhóm Zalo riêng cho Hà Phương, chỉ cần dán link nhóm vào đây là nút tự hiện ở ?kenh=tamsu
+    const HA_PHUONG_ZALO_URL = "";
 
-    // Khởi tạo nút vào Ao riêng
-    (function initCommunityButtons() {
-      const btnTg = document.getElementById("btn-telegram");
-      const btnZalo = document.getElementById("btn-zalo");
+    const CHANNELS = {
+      taichinh: {
+        title: "Trần Nguyên • Đầu Tư Thực Chiến — Kệ Tài Liệu Số & Quà 0đ",
+        kicker: "Đầu Tư Thực Chiến • Trần Nguyên",
+        heroTitle: "Phòng Thủ Tài Chính & Kệ Tài Liệu Số",
+        heroSub: "Nhận bộ công cụ quản trị vốn 0đ miễn phí và tham khảo kệ tài liệu số chọn lọc (đúng giá niêm yết trang gốc).",
+        shelfHeading: "Kệ Tài Chính & Chiến Lược",
+        items: [
+          {
+            code: "TD-MLTT",
+            name: "Mưu Lược Tuổi Trẻ",
+            price: "129.000đ",
+            format: "Chỉ PDF 575 trang (không Audio)",
+            badge: "Nền tảng",
+            desc: "Vứt bỏ sự ngây thơ, trang bị tư duy chiến lược chốn công sở và xã hội để thắng bằng tính toán thay vì chỉ chăm chỉ.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-muu-luoc-tuoi-tre&ref=tran-nguyen&p=muu-luoc-tuoi-tre"
+          },
+          {
+            code: "TD-CBTC",
+            name: "Cạm Bẫy Tài Chính",
+            price: "169.000đ",
+            format: "PDF 296 trang + Audio",
+            badge: "Phòng thủ vốn",
+            desc: "Cẩm nang phòng thủ tài chính giúp nhận diện sớm cạm bẫy từ ngân hàng, môi giới đến các cú đầu tư nóng; ưu tiên bảo toàn vốn trước khi kiếm tiền.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-cam-bay-tai-chinh&ref=tran-nguyen&p=cam-bay-tai-chinh"
+          },
+          {
+            code: "TD-TDTLD",
+            name: "Tư Duy Tầng Lớp Dưới",
+            price: "169.000đ",
+            format: "PDF 193 trang + Audio",
+            badge: "Nền tảng",
+            desc: "Bóc tách logic ẩn sau vòng xoáy thu nhập thấp và nhận diện cái bẫy tư duy đang giữ chân người đi làm mãi không tích lũy được tài sản.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-tu-duy-tang-lop-duoi&ref=tran-nguyen&p=tu-duy-tang-lop-duoi"
+          },
+          {
+            code: "TD-BPTT",
+            name: "Binh Pháp Thương Trường",
+            price: "199.000đ",
+            format: "PDF 298 trang + Audio",
+            badge: "Kinh doanh",
+            desc: "Cẩm nang chiến lược cho người làm chủ và khởi nghiệp: nhìn kinh doanh như khoa học tính toán để nắm phần thắng trước khi xuống tiền.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-binh-phap-thuong-truong&ref=tran-nguyen&p=binh-phap-thuong-truong"
+          },
+          {
+            code: "TD-LNCKM",
+            name: "Luật Ngầm Của Kẻ Mạnh",
+            price: "299.000đ",
+            format: "PDF 421 trang + Audio",
+            badge: "Thực chiến",
+            desc: "Nhìn ra bàn cờ thật sự đằng sau những quy tắc bề mặt trong công việc, tài chính và xã hội để không chơi đúng luật mà vẫn luôn thua thiệt.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-luat-ngam&ref=tran-nguyen&p=luat-ngam"
+          },
+          {
+            code: "TD-KNDT",
+            name: "Kỷ Nguyên Đào Thải",
+            price: "800.000đ",
+            format: "Tài liệu số Premium (Trọn đời)",
+            badge: "Premium",
+            desc: "Bản đồ sinh tồn 20 năm trước làn sóng AI và biến động kinh tế, giúp người đi làm và chủ doanh nghiệp tránh bị đào thải và thoát trại giam thuật toán.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-ky-nguyen-dao-thai&ref=tran-nguyen&p=ky-nguyen-dao-thai"
+          },
+          {
+            code: "TD-CB12-TC",
+            name: "Tủ Sách Tĩnh Đao (Trọn bộ 12 cuốn nền tảng)",
+            price: "1.499.000đ",
+            format: "11 cuốn PDF + Audio & 1 cuốn PDF 575 trang",
+            badge: "Combo tối ưu",
+            highlight: true,
+            saveNote: "Giá niêm yết trọn bộ 1.499.000đ thay vì mua lẻ 2.188.000đ (tiết kiệm thật 689.000đ từ trang gốc).",
+            desc: "Sở hữu toàn bộ 12 tài liệu nền tảng từ tài chính, khởi nghiệp, mưu lược đến tâm lý nhân tính làm nền vững trước khi bước sang nhóm Premium.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-tu-sach&ref=tran-nguyen&p=combo-tu-sach"
+          },
+          {
+            code: "TD-SCDDV",
+            name: "Sự Cô Độc Của Đế Vương",
+            price: "2.000.000đ",
+            format: "Tài liệu số Premium (Trọn đời)",
+            badge: "Premium",
+            desc: "Dành cho người đã có tài sản hoặc vị thế làm chủ: thanh lọc quan hệ, quản trị đội ngũ và giữ tài sản an toàn trước rủi ro từ người thân cận.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-su-co-doc-cua-de-vuong&ref=tran-nguyen&p=su-co-doc-cua-de-vuong"
+          },
+          {
+            code: "TD-MMTC",
+            name: "Mật Mã Tàn Cuộc",
+            price: "10.000.000đ",
+            format: "Tài liệu số Premium (Trọn đời)",
+            badge: "Chuyên sâu",
+            desc: "Phân tích tư duy chu kỳ khủng hoảng và thanh khoản để không trở thành người đỡ đạn khi thị trường biến động mạnh; phòng thủ và phân bổ vốn dài hạn.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-mat-ma-tan-cuoc&ref=tran-nguyen&p=mat-ma-tan-cuoc"
+          },
+          {
+            code: "TD-TT17",
+            name: "Toàn Tập Tĩnh Đao (Full kho 17 tài liệu)",
+            price: "20.000.000đ",
+            format: "12 nền tảng + 5 Premium + cuốn phong ấn từ trang gốc",
+            badge: "Full kho 17 cuốn",
+            highlight: true,
+            saveNote: "Giá niêm yết trọn bộ 20.000.000đ thay vì mua lẻ 23.988.000đ (tiết kiệm thật 3.988.000đ) và đi kèm cuốn phong ấn theo chính sách trang gốc.",
+            desc: "Sở hữu trọn bộ 12 tài liệu nền tảng cộng 5 tài liệu Premium và được trang gốc bàn giao cuốn phong ấn Giải Phẫu Quyền Lực Sinh Học.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-toan-tap&ref=tran-nguyen&p=combo-toan-tap"
+          }
+        ]
+      },
+      tamsu: {
+        title: "Hà Phương • Tách Trà Đêm Khuya — Kệ Tài Liệu Số Chọn Lọc",
+        kicker: "Tách Trà Đêm Khuya • Hà Phương",
+        heroTitle: "Kệ Tài Liệu Số Tâm Lý & Nhận Thức",
+        heroSub: "Đọc chậm để hiểu mình, nhìn rõ bản chất các mối quan hệ và giữ lòng vững vàng giữa biến động.",
+        shelfHeading: "Kệ Tâm Lý, Nhân Tính & Chữa Lành",
+        items: [
+          {
+            code: "TD-BMNT",
+            name: "Bí Mật Nhân Tính",
+            price: "99.000đ",
+            format: "PDF 231 trang + Audio",
+            badge: "Dễ bắt đầu",
+            desc: "Giải mã cơ chế thao túng ẩn sau hành vi con người; giúp nhìn thấu ý đồ thật sau lớp mặt nạ tốt đẹp để tỉnh táo tự bảo vệ mình.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-bi-mat-nhan-tinh&ref=tran-nguyen&p=bi-mat-nhan-tinh"
+          },
+          {
+            code: "TD-TTNT",
+            name: "Thức Tỉnh Nhận Thức",
+            price: "149.000đ",
+            format: "PDF 233 trang + Audio",
+            badge: "Đọc nhiều",
+            desc: "Bản đồ thoát khỏi vòng lặp nội hào, overthinking và trạng thái tê liệt không hành động được; tháo gỡ vòng lặp tự phá hoại bản thân.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-thuc-tinh-nhan-thuc&ref=tran-nguyen&p=thuc-tinh-nhan-thuc"
+          },
+          {
+            code: "TD-MMAT",
+            name: "Mật Mã Ái Tình",
+            price: "159.000đ",
+            format: "PDF 298 trang + Audio",
+            badge: "Tình cảm & Hôn nhân",
+            desc: "Giải mã những điều đàn ông và phụ nữ không nói ra; nhìn rõ bản chất mối quan hệ để ứng xử tỉnh táo và dứt khoát hơn.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-mat-ma-ai-tinh&ref=tran-nguyen&p=mat-ma-ai-tinh"
+          },
+          {
+            code: "TD-TTCM",
+            name: "Thức Tỉnh Cải Mệnh",
+            price: "179.000đ",
+            format: "PDF 339 trang + Audio",
+            badge: "Vượt biến cố",
+            desc: "Vứt bỏ sự ngây thơ cũ, định hình lại tư duy và tái tạo hướng đi mới từ giai đoạn chạm đáy.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-thuc-tinh-cai-menh&ref=tran-nguyen&p=thuc-tinh-cai-menh"
+          },
+          {
+            code: "TD-GPCR",
+            name: "Giải Phẫu Con Rối",
+            price: "269.000đ",
+            format: "PDF 375 trang + Audio",
+            badge: "Phòng vệ tâm lý",
+            desc: "Bóc tách 8 khớp nối thao túng thường dùng để giật dây lòng người; nhận diện sớm trước khi mất tiền và niềm tin.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-giai-phau-con-roi&ref=tran-nguyen&p=giai-phau-con-roi"
+          },
+          {
+            code: "TD-CB3",
+            name: "Combo Xây Nền Nhận Thức (3 cuốn)",
+            price: "349.000đ",
+            format: "Bộ 3 tài liệu số (PDF + Audio)",
+            badge: "Gợi ý đọc theo bộ",
+            highlight: true,
+            saveNote: "Giá niêm yết theo bộ 349.000đ thay vì mua lẻ 417.000đ (tiết kiệm thật 68.000đ từ trang gốc).",
+            desc: "Gồm Thức Tỉnh Nhận Thức + Bí Mật Nhân Tính + Tư Duy Tầng Lớp Dưới: hiểu mình, nhìn thấu người và thoát bẫy tư duy theo lộ trình không đọc lệch.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-xay-nen&ref=tran-nguyen&p=combo-xay-nen"
+          },
+          {
+            code: "TD-CB12-TS",
+            name: "Tủ Sách Tĩnh Đao (Trọn bộ 12 cuốn nền tảng)",
+            price: "1.499.000đ",
+            format: "11 cuốn PDF + Audio & 1 cuốn PDF 575 trang",
+            badge: "Trọn bộ 12 cuốn",
+            highlight: true,
+            saveNote: "Giá niêm yết trọn bộ 1.499.000đ thay vì mua lẻ 2.188.000đ (tiết kiệm thật 689.000đ từ trang gốc).",
+            desc: "Sở hữu trọn bộ 12 tài liệu nền tảng từ tâm lý, nhân tính, ái tình đến tài chính và mưu lược trong một lần.",
+            url: "https://tinhdao.com/?utm_source=youtube&utm_campaign=ctv-tran-nguyen-combo-tu-sach&ref=tran-nguyen&p=combo-tu-sach"
+          }
+        ]
+      }
+    };
 
-      const hasTg = CONFIG.TELEGRAM_GROUP_URL && CONFIG.TELEGRAM_GROUP_URL.trim() !== "";
-      const hasZalo = CONFIG.ZALO_GROUP_URL && CONFIG.ZALO_GROUP_URL.trim() !== "";
+    function renderProducts(channelKey) {
+      const cfg = CHANNELS[channelKey];
+      const listEl = document.getElementById("product-list");
+      document.getElementById("shelf-heading").textContent = cfg.shelfHeading;
+      document.getElementById("shelf-count").textContent = cfg.items.length + " tài liệu số";
 
-      if (hasTg) {
-        btnTg.href = CONFIG.TELEGRAM_GROUP_URL.trim();
+      listEl.innerHTML = cfg.items.map(function (item) {
+        return `
+          <article class="card ${item.highlight ? "highlight" : ""}">
+            <div class="card-top">
+              <h3 class="card-title">${item.name}</h3>
+              <div class="price-box">
+                <div class="price">${item.price}</div>
+              </div>
+            </div>
+            <div class="meta-row">
+              <span class="tag">${item.badge}</span>
+              <span class="tag tag-muted">${item.format}</span>
+            </div>
+            <p class="card-desc">${item.desc}</p>
+            ${item.saveNote ? `<p class="save-note">✓ ${item.saveNote}</p>` : ""}
+            <a class="card-cta" href="${item.url}" target="_blank" rel="noopener noreferrer">
+              Xem chi tiết tài liệu tại trang gốc →
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function switchChannel(channelKey, updateUrl) {
+      const isTamSu = channelKey === "tamsu";
+      const cfg = CHANNELS[isTamSu ? "tamsu" : "taichinh"];
+
+      document.title = cfg.title;
+      document.body.classList.toggle("theme-tamsu", isTamSu);
+
+      document.getElementById("hero-kicker").textContent = cfg.kicker;
+      document.getElementById("hero-title").textContent = cfg.heroTitle;
+      document.getElementById("hero-sub").textContent = cfg.heroSub;
+
+      // Ẩn hoàn toàn cụm nút nhóm Tài chính & Quà quản trị vốn khi ở chế độ Hà Phương (?kenh=tamsu)
+      document.getElementById("ao-rieng-box").classList.toggle("is-hidden", isTamSu);
+
+      // Hiện hộp nhóm Zalo Hà Phương nếu đã cấu hình HA_PHUONG_ZALO_URL
+      const hpBox = document.getElementById("ao-rieng-tamsu-box");
+      if (isTamSu && HA_PHUONG_ZALO_URL.trim()) {
+        document.getElementById("hp-zalo-link").href = HA_PHUONG_ZALO_URL.trim();
+        hpBox.classList.remove("is-hidden");
       } else {
-        btnTg.classList.add("hidden");
+        hpBox.classList.add("is-hidden");
       }
 
-      if (hasZalo) {
-        btnZalo.href = CONFIG.ZALO_GROUP_URL.trim();
-        if (!hasTg) {
-          btnZalo.classList.remove("btn-secondary");
-          btnZalo.classList.add("btn-primary");
-          btnZalo.textContent = "👉 VÀO NHÓM ZALO & TẢI FILE (0đ)";
+      document.getElementById("tab-taichinh").classList.toggle("active", !isTamSu);
+      document.getElementById("tab-taichinh").setAttribute("aria-selected", String(!isTamSu));
+      document.getElementById("tab-tamsu").classList.toggle("active", isTamSu);
+      document.getElementById("tab-tamsu").setAttribute("aria-selected", String(isTamSu));
+
+      renderProducts(isTamSu ? "tamsu" : "taichinh");
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (isTamSu) {
+          url.searchParams.set("kenh", "tamsu");
+        } else {
+          url.searchParams.delete("kenh");
         }
-      } else {
-        btnZalo.classList.add("hidden");
+        window.history.replaceState({}, "", url.toString());
       }
-    })();
+    }
 
-    // Chuyển tab 2 kênh (hỗ trợ mở thẳng tab Hà Phương qua ?kenh=tamsu)
-    (function initTabs() {
-      const buttons = document.querySelectorAll(".tab-btn");
-      const panels = document.querySelectorAll(".tab-panel");
-
-      function activate(tabName) {
-        buttons.forEach((btn) => {
-          const isMatch = btn.dataset.tab === tabName;
-          btn.classList.toggle("active", isMatch);
-          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
-        });
-        panels.forEach((panel) => {
-          panel.classList.toggle("active", panel.dataset.panel === tabName);
-        });
-      }
-
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => activate(btn.dataset.tab));
-      });
-
+    (function init() {
       const params = new URLSearchParams(window.location.search);
-      const kenh = (params.get("kenh") || "").toLowerCase();
-      if (kenh === "tamsu" || kenh === "haphuong") {
-        activate("tamsu");
-      }
+      const kenh = (params.get("kenh") || "").trim().toLowerCase();
+      switchChannel(kenh === "tamsu" ? "tamsu" : "taichinh", false);
     })();
   </script>
 </body>
